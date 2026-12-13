@@ -16,6 +16,7 @@
 <label for="app">Select an application:</label>
 <select id="app">
 <option value="complete_square.html">Completing the Square</option>
+<option value="https://www.desmos.com/calculator?embed">Desmos Graphing Calculator</option>
 <option value="integral_calculator.html">Integral Calculator</option>
 <option value="linear_system_solver_4eq.html">Linear System Solver (Up to 4 Equations)</option>
 <option value="partial_derivatives.html">Partial Derivatives</option>
@@ -36,7 +37,7 @@ const external = document.getElementById('external');
 const frames = new Map();
 function loadApp(){
   const filename = select.value;
-  const url = base + filename;
+  const url = filename.startsWith('https://') ? filename : base + filename;
   let frame = frames.get(filename);
   if (!frame) {
     frame = document.createElement('iframe');
@@ -50,7 +51,7 @@ function loadApp(){
   for (const [key, item] of frames) {
     item.hidden = key !== filename;
   }
-  external.href = url;
+  external.href = filename.startsWith('https://www.desmos.com/') ? 'https://www.desmos.com/calculator' : url;
 }
 select.addEventListener('change', loadApp);
 loadApp();
