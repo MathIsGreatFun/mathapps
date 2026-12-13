@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT276 | Interactive Applications</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172334;background:#fff;display:flex;flex-direction:column;height:100vh;height:100dvh}header{background:#f4f7fb;border-bottom:1px solid #cbd5e1;padding:16px 24px}h1{font-size:clamp(19px,3vw,25px);margin:0 0 4px}p{margin:0 0 14px;color:#526174;font-size:14px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}label{font-weight:bold;font-size:15px}select{font:inherit;padding:10px 34px 10px 12px;border:1px solid #94a3b8;border-radius:6px;background:white;color:#172334;max-width:100%;min-width: min(280px,100%)}a{color:#17569c;font-size:14px}main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}iframe[hidden]{display:none}select:focus-visible,a:focus-visible{outline:3px solid #5288d0;outline-offset:3px}@media(max-width:600px){header{padding:12px}.controls{gap:8px}select{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>MAT276: Modern Differential Equations</h1>
+<p>Interactive mathematical applications</p>
+<div class="controls">
+<label for="app">Select an application:</label>
+<select id="app">
+<option value="complete_square.html">Completing the Square</option>
+<option value="integral_calculator.html">Integral Calculator</option>
+<option value="linear_system_solver_4eq.html">Linear System Solver (Up to 4 Equations)</option>
+<option value="partial_derivatives.html">Partial Derivatives</option>
+<option value="quadratic_roots.html">Quadratic Roots</option>
+<option value="root_finder.html">Root Finder</option>
+<option value="system_eq_pts.html">Equilibrium Points of Systems</option>
+</select>
+<a id="external" href="https://mathisgreatfun.github.io/mathapps/MAT276apps/complete_square.html" target="_blank" rel="noopener noreferrer">Open application in new tab ↗</a>
+</div>
+</header>
+<main id="viewer"></main>
+<script>
+const base = 'https://mathisgreatfun.github.io/mathapps/MAT276apps/';
+const select = document.getElementById('app');
+const viewer = document.getElementById('viewer');
+const external = document.getElementById('external');
+// Load each application once, then retain its iframe for the page session.
+const frames = new Map();
+function loadApp(){
+  const filename = select.value;
+  const url = base + filename;
+  let frame = frames.get(filename);
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.title = select.selectedOptions[0].textContent;
+    frame.allowFullscreen = true;
+    frame.src = url;
+    frame.hidden = true;
+    frames.set(filename, frame);
+    viewer.appendChild(frame);
+  }
+  for (const [key, item] of frames) {
+    item.hidden = key !== filename;
+  }
+  external.href = url;
+}
+select.addEventListener('change', loadApp);
+loadApp();
+</script>
+</body>
+</html>
